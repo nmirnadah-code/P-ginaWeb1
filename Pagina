@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aseo Hogar Confiable | Limpieza por Días</title>
+    <style>
+        :root {
+            --primary: #0f766e;      /* Verde esmeralda profesional */
+            --primary-dark: #115e59;
+            --accent: #25D366;       /* Verde WhatsApp */
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.1rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 1.8rem auto;
+            opacity: 0.95;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            font-weight: bold;
+            text-decoration: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            background-color: #20bd5a;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-dark);
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Tarjetas de Servicios */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card.featured {
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .duration {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: var(--text-muted);
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .card ul li {
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card ul li::before {
+            content: "✓ ";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-card {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-card:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Sección de Condiciones y Confianza */
+        .info-box {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            margin-bottom: 2rem;
+        }
+
+        .info-box h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .info-box ul {
+            padding-left: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .info-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Limpieza y Aseo Confiable para tu Hogar</h1>
+        <p>Servicio detallado, puntual y de total confianza por días en tu sector. Agenda fácil por WhatsApp sin intermediarios complicados.</p>
+        <a href="https://wa.me/573000000000?text=Hola,%20me%20interesa%20agendar%20un%20servicio%20de%20aseo" class="btn-whatsapp" target="_blank">
+            Agendar por WhatsApp
+        </a>
+    </header>
+
+    <div class="container">
+        <h2>Nuestros Planes de Limpieza</h2>
+        <p class="subtitle">Tarifas transparentes y alcances claros para el cuidado de tu apartamento o casa</p>
+
+        <div class="grid">
+            <!-- Plan 1 -->
+            <div class="card">
+                <div>
+                    <h3>Aseo Express</h3>
+                    <span class="duration">⏱ Media jornada (4 horas)</span>
+                    <div class="price">$55.000 <span>COP</span></div>
+                    <ul>
+                        <li>Ideal para apartaestudios o mantenimiento rápido</li>
+                        <li>Barrido, aspirado y trapeado general</li>
+                        <li>Limpieza y desinfección de 1 a 2 baños</li>
+                        <li>Limpieza superficial de cocina y mesones</li>
+                        <li>Sacudido de polvo en muebles accesibles</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/573000000000?text=Hola,%20quiero%20agendar%20el%20plan%20Aseo%20Express%20($55.000)" class="btn-card" target="_blank">Solicitar Express</a>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="card featured">
+                <span class="badge">Más solicitado</span>
+                <div>
+                    <h3>Aseo General Completo</h3>
+                    <span class="duration">⏱ Jornada completa (8 horas + 1h almuerzo)</span>
+                    <div class="price">$95.000 <span>COP</span></div>
+                    <ul>
+                        <li>Apartamentos o casas de hasta 3 habitaciones</li>
+                        <li>Limpieza profunda de baños y cocina (estufa y mesones)</li>
+                        <li>Tendida de camas y organización general</li>
+                        <li>Limpieza de vidrios internos y puertas</li>
+                        <li>Lavado de ropa en lavadora (sin planchado)</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/573000000000?text=Hola,%20quiero%20agendar%20el%20Aseo%20General%20Completo%20($95.000)" class="btn-card" target="_blank">Solicitar General</a>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="card">
+                <div>
+                    <h3>Aseo Profundo / Trasteo</h3>
+                    <span class="duration">⏱ Jornada completa (8 horas + 1h almuerzo)</span>
+                    <div class="price">$115.000 <span>COP</span></div>
+                    <ul>
+                        <li>Ideal para entrega de inmuebles o limpieza detallada</li>
+                        <li>Desengrase profundo de cocina y campana</li>
+                        <li>Limpieza interior de gabinetes, clósets y nevera</li>
+                        <li>Desmanchado de enchapes y juntas de baño</li>
+                        <li>Limpieza de marcos, ventanas y zócalos</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/573000000000?text=Hola,%20quiero%20agendar%20el%20Aseo%20Profundo%20($115.000)" class="btn-card" target="_blank">Solicitar Profundo</a>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Acuerdos claros para un excelente servicio</h3>
+            <ul>
+                <li><strong>Insumos:</strong> El cliente suministra los productos de limpieza e implementos básicos (escoba, trapero, paños, guantes).</li>
+                <li><strong>Seguridad primero:</strong> Por prevención de accidentes, no realizamos limpieza de vidrios exteriores en altura ni trabajos sobre escaleras altas.</li>
+                <li><strong>Descanso:</strong> En jornadas de 8 horas se incluye 1 hora de descanso/almuerzo (no laborable).</li>
+                <li><strong>Cobertura:</strong> Atención prioritaria en barrios cercanos para garantizar puntualidad exacta.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Servicio de Aseo Doméstico Independiente | Atención directa y confiable</p>
+    </footer>
+
+</body>
+</html>
